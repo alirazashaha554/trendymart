@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrendyMart — Kitchen Electronics</title>
+<meta name="description" content="TrendyMart — discover trending kitchen electronics and smart appliances.">
+<style>
+:root{--bg:#071b36;--surface:#103762;--surface2:#164a82;--line:#2c5c93;--text:#fff;--muted:#c7d7ec;--accent:#f2a63a;--mint:#6fe7c8;--danger:#ff6b5c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif;line-height:1.5}
+a{text-decoration:none;color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:#071b36eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:800}.logo span{color:var(--accent)}
+nav{display:flex;gap:24px}nav a{color:var(--muted);transition:.25s}nav a:hover{color:var(--accent);transform:translateY(-2px)}
+.menu{display:none;background:none;color:#fff;border:1px solid var(--line);padding:8px;border-radius:8px}
+.hero{padding:80px 0 55px;background:radial-gradient(circle at 80% 20%,#f2a63a25,transparent 45%),radial-gradient(circle at 10% 90%,#6fe7c825,transparent 45%)}
+.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,70px);line-height:1.02;margin:14px 0}.accent{color:var(--accent)}.hero p{color:var(--muted);font-size:18px;max-width:600px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);padding:12px 20px;border-radius:10px;cursor:pointer;transition:.25s;margin:7px 5px 0 0}.primary{background:var(--accent);color:#201505;border-color:var(--accent);font-weight:700}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #0005}
+.heroCard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;transition:.4s}.heroCard:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 25px 50px #0006}.heroCard img{width:100%;height:350px;object-fit:cover;border-radius:12px}
+section{padding:55px 0}.sectionHead{margin-bottom:25px}.kicker{color:var(--mint);font-size:12px;letter-spacing:2px;text-transform:uppercase}.sectionHead h2{font-size:32px;margin:6px 0}.sectionHead p{color:var(--muted)}
+.cats{display:flex;gap:12px;overflow:auto;padding-bottom:8px}.cat{flex:0 0 auto;padding:10px 17px;border:1px solid var(--line);border-radius:999px;background:var(--surface);transition:.25s}.cat:hover{transform:translateY(-3px) scale(1.03);border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px;position:relative;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 20px 35px #0006}.pic{height:205px;border-radius:10px;overflow:hidden;background:var(--surface2);position:relative}.pic img{width:100%;height:100%;object-fit:cover;transition:.45s}.card:hover .pic img{transform:scale(1.09) translateY(-2px)}.badge{position:absolute;top:10px;left:10px;background:var(--mint);color:#06251d;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:bold}.card h3{font-size:17px;margin:14px 0 6px}.desc{color:var(--muted);font-size:13px;min-height:42px}.rating{color:var(--accent);margin:8px 0}.price{font-size:20px;font-weight:700;color:var(--accent);margin:8px 0}.buy{width:100%;background:var(--surface2);color:#fff}.buy:hover{background:var(--accent);color:#201505}.edit{display:none;position:absolute;right:10px;top:10px;z-index:4;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer}.admin{border-bottom:1px solid var(--line);background:#0b2545;padding:10px 0}.adminInner{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.admin button{background:var(--surface2);color:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:8px;cursor:pointer}.admin button:hover{border-color:var(--accent)}.mode .edit{display:block}.fab{display:none;position:fixed;right:22px;bottom:22px;z-index:60;background:var(--accent);border:0;border-radius:999px;padding:14px 20px;font-weight:bold;cursor:pointer}.mode .fab{display:block}
+.feature{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}.feature img{width:100%;height:390px;object-fit:cover}.featureBody{padding:35px}.featureBody h2{font-size:32px}.featureBody p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted)}footer .logo{color:#fff}.email{color:var(--mint)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.modal.show{display:flex}.box{background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:25px;width:min(520px,100%);max-height:90vh;overflow:auto}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.close{float:right;background:none;color:#fff;border:0;font-size:24px;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:20px;background:var(--mint);color:#06251d;padding:12px 18px;border-radius:9px;transform:translateY(100px);transition:.3s;z-index:200}.toast.show{transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.heroGrid,.feature{grid-template-columns:1fr}nav{display:none}.menu{display:block}.heroCard img{height:280px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card{padding:10px}.pic{height:155px}.hero{padding-top:50px}h1{font-size:40px}.row{grid-template-columns:1fr}.featureBody{padding:22px}}
+</style>
+<script type="application/ld+json" id="schema">{"@context":"https://schema.org","@type":"WebSite","name":"TrendyMart","url":"","description":"Kitchen electronics and smart appliance recommendations"}</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">Trendy<span>Mart</span></a><nav id="nav"><a href="#home">Home</a><a href="#products">Products</a><a href="#categories">Categories</a><a href="#trending">Trending</a><a href="#contact">Contact</a></nav><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></header>
+
+<div class="admin"><div class="wrap adminInner">
+<strong>🛒 TrendyMart</strong>
+<span id="adminStatus" style="color:var(--muted);font-size:13px">Customer View</span>
+<div id="adminControls" style="display:none;gap:10px;align-items:center;flex-wrap:wrap">
+<button onclick="toggleMode()">Edit Products</button>
+<button onclick="openAdd()">＋ Add Product</button>
+<button onclick="resetProducts()">Reset Demo Products</button>
+<button onclick="adminLogout()">Logout</button>
+</div>
+<button id="adminLoginBtn" onclick="openLogin()">🔐 Admin Login</button>
+</div></div>
+
+<main id="home">
+<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Amazon Kitchen Picks</div><h1>Smart products for a <span class="accent">better kitchen.</span></h1><p>Discover trending kitchen electronics, useful appliances and smart cooking tools selected for modern homes.</p><a class="btn primary" href="#products">Shop Products →</a><a class="btn" href="#trending">See Trending</a></div><div class="heroCard"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85" alt="Modern kitchen"></div></div></section>
+
+<section id="categories"><div class="wrap"><div class="sectionHead"><span class="kicker">Explore</span><h2>Kitchen categories</h2></div><div class="cats"><a class="cat" href="#products">🍟 Air Fryers</a><a class="cat" href="#products">🥤 Blenders</a><a class="cat" href="#products">☕ Coffee Makers</a><a class="cat" href="#products">🍚 Rice Cookers</a><a class="cat" href="#products">🥕 Choppers</a><a class="cat" href="#products">🥛 Milk Frothers</a></div></div></section>
+
+<section id="trending"><div class="wrap"><div class="sectionHead"><span class="kicker">Trending now</span><h2>Featured kitchen electronics</h2><p>Hover over a product to see smooth motion and product-specific highlights.</p></div><div id="products" class="grid"></div></div></section>
+
+<section><div class="wrap"><div class="feature reveal"><img id="featureImg" src="https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=1000&q=85" alt="Kitchen appliance"><div class="featureBody"><span class="kicker">Editor's pick</span><h2>Make everyday cooking easier.</h2><p>Compare useful kitchen appliances and visit Amazon to check the latest availability and offers.</p><a class="btn primary" href="#products">Explore picks →</a></div></div></div></section>
+</main>
+
+<div class="wrap" style="padding-bottom:30px;color:var(--muted);font-size:13px;text-align:center">As an Amazon Associate, TrendyMart earns from qualifying purchases.</div>
+<footer id="contact"><div class="wrap"><div class="logo">Trendy<span>Mart</span></div><p>Smart kitchen electronics and useful appliance recommendations.</p><a class="email" href="mailto:alirazashaha554@gmail.com">alirazashaha554@gmail.com</a><p>© 2026 TrendyMart · Affiliate Disclosure · Privacy Policy</p><p style="font-size:11px;color:#8fa6c2;max-width:700px">Admin controls are hidden from normal visitors. For a production site, move authentication to a server-side system; credentials embedded in a static HTML file are not suitable for high-security protection.</p></div></footer>
+
+<button class="fab" onclick="openAdd()">＋ Add Product</button>
+
+<div class="modal" id="loginModal">
+  <div class="box" style="max-width:420px">
+    <button class="close" onclick="closeLogin()">×</button>
+    <h2>🔐 Admin Login</h2>
+    <p style="color:var(--muted);font-size:13px">Only the TrendyMart administrator can add, edit or reset products.</p>
+    <div class="field"><label>Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
+    <div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password" onkeydown="if(event.key==='Enter')adminLogin()"></div>
+    <button class="btn primary" style="width:100%" onclick="adminLogin()">Login</button>
+    <p id="loginError" style="color:var(--danger);font-size:13px;min-height:20px"></p>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle">Add Product</h2><input type="hidden" id="pid">
+<div class="field"><label>Product name</label><input id="name"></div>
+<div class="field"><label>Image URL</label><input id="image" placeholder="https://..."></div>
+<div class="field"><label>Amazon Affiliate URL</label><input id="url" placeholder="https://www.amazon.com/..."></div>
+<div class="field"><label>Description</label><textarea id="desc"></textarea></div>
+<div class="row"><div class="field"><label>Category</label><select id="category"><option>Air Fryer</option><option>Blender</option><option>Coffee Maker</option><option>Rice Cooker</option><option>Food Chopper</option><option>Milk Frother</option><option>Toaster</option><option>Pressure Cooker</option></select></div><div class="field"><label>Price</label><input id="price" placeholder="$49.99"></div></div>
+<div class="row"><div class="field"><label>Rating</label><input id="rating" value="4.8"></div><div class="field"><label>Badge</label><input id="badge" placeholder="Trending"></div></div>
+<div class="field"><label>Product-specific hover message</label><input id="hover" placeholder="Perfect for quick everyday cooking."></div>
+<button class="btn primary" onclick="saveProduct()">Save Product</button><button class="btn" onclick="closeModal()">Cancel</button></div></div>
+<div class="toast" id="toast">Saved!</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  SUPABASE SETUP:
+  1) Create a Supabase project.
+  2) Create a table named "products" with columns:
+     id bigint primary key generated by default as identity,
+     name text, image text, url text, description text,
+     category text, price text, rating text, badge text, hover text,
+     created_at timestamptz default now()
+  3) Replace SUPABASE_URL and SUPABASE_ANON_KEY below.
+  4) Enable Row Level Security and use policies appropriate for your site.
+*/
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const seed=[
+{id:1,name:"Ninja Air Fryer",category:"Air Fryer",price:"$89.99",rating:"4.8",badge:"Best Seller",hover:"🍟 Crispy meals with less oil — perfect for everyday cooking.",desc:"Fast, convenient air frying for everyday meals.",image:"https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=85",url:"https://www.amazon.com/"},
+{id:2,name:"Portable Smoothie Blender",category:"Blender",price:"$39.99",rating:"4.7",badge:"Trending",hover:"🥤 Blend smoothies anywhere — compact and powerful.",desc:"Compact blender for smoothies, shakes and quick drinks.",image:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=800&q=85",url:"https://www.amazon.com/"},
+{id:3,name:"Compact Coffee Maker",category:"Coffee Maker",price:"$59.99",rating:"4.6",badge:"Top Rated",hover:"☕ Start your morning with fresh coffee in minutes.",desc:"Simple countertop coffee maker for everyday use.",image:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=800&q=85",url:"https://www.amazon.com/"},
+{id:4,name:"Electric Food Chopper",category:"Food Chopper",price:"$29.99",rating:"4.7",badge:"Popular",hover:"🥕 Chop vegetables quickly and save kitchen prep time.",desc:"Quick chopping for vegetables, herbs and meal prep.",image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85",url:"https://www.amazon.com/"},
+{id:5,name:"Digital Rice Cooker",category:"Rice Cooker",price:"$49.99",rating:"4.7",badge:"Trending",hover:"🍚 Easy rice cooking with consistent results.",desc:"Convenient rice cooking for busy households.",image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85",url:"https://www.amazon.com/"},
+{id:6,name:"Electric Milk Frother",category:"Milk Frother",price:"$24.99",rating:"4.6",badge:"Coffee Pick",hover:"🥛 Create café-style foam at home.",desc:"Create smooth foam for coffee and hot drinks.",image:"https://images.unsplash.com/photo-1595434091143-b375ced5fe5c?auto=format&fit=crop&w=800&q=85",url:"https://www.amazon.com/"}
+];
+let products=JSON.parse(localStorage.getItem("trendymartProducts")||"null")||seed;
+let editMode=false;
+
+function dbProduct(p){
+  return {
+    id: typeof p.id==="number" ? p.id : undefined,
+    name:p.name, image:p.image, url:p.url, description:p.desc,
+    category:p.category, price:p.price, rating:p.rating, badge:p.badge,
+    hover:p.hover
+  };
+}
+function fromDb(p){
+  return {id:p.id,name:p.name,image:p.image,url:p.url,desc:p.description||"",category:p.category||"Kitchen",price:p.price||"",rating:p.rating||"4.8",badge:p.badge||"",hover:p.hover||""};
+}
+async function loadProducts(){
+  if(!supabaseReady){ render(); return; }
+  const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
+  if(error){ console.warn(error); show("Database connection error"); render(); return; }
+  products=(data||[]).map(fromDb);
+  render();
+}
+async function saveToDatabase(p){
+  if(!supabaseReady){
+    localStorage.setItem("trendymartProducts",JSON.stringify(products));
+    return true;
+  }
+  const payload=dbProduct(p);
+  delete payload.id;
+  const {data,error}=await sb.from("products").insert(payload).select().single();
+  if(error){console.error(error);show("Could not save product");return false;}
+  p.id=data.id;
+  return true;
+}
+async function updateDatabase(p){
+  if(!supabaseReady){
+    localStorage.setItem("trendymartProducts",JSON.stringify(products));
+    return true;
+  }
+  const {error}=await sb.from("products").update(dbProduct(p)).eq("id",p.id);
+  if(error){console.error(error);show("Could not update product");return false;}
+  return true;
+}
+async function deleteDatabase(id){
+  if(!supabaseReady){
+    products=products.filter(x=>x.id!==id);
+    localStorage.setItem("trendymartProducts",JSON.stringify(products));
+    return true;
+  }
+  const {error}=await sb.from("products").delete().eq("id",id);
+  if(error){console.error(error);show("Could not delete product");return false;}
+  return true;
+}
+async function resetDatabase(){
+  if(!supabaseReady){products=seed;localStorage.removeItem("trendymartProducts");render();return;}
+  const {error}=await sb.from("products").delete().neq("id",0);
+  if(error){show("Could not reset database");return;}
+  products=[];
+  render();
+}
+let adminAuthenticated = sessionStorage.getItem("trendymartAdmin") === "true";
+const ADMIN_EMAIL = "alirazashaha554@gmail.com";
+const ADMIN_PASSWORD = "trendymart2026@2008";
+
+function updateAdminUI(){
+  const controls=document.getElementById("adminControls");
+  const loginBtn=document.getElementById("adminLoginBtn");
+  const status=document.getElementById("adminStatus");
+  if(adminAuthenticated){
+    controls.style.display="flex";
+    loginBtn.style.display="none";
+    status.textContent="Admin: alirazashaha554@gmail.com";
+    status.style.color="var(--mint)";
+  }else{
+    controls.style.display="none";
+    loginBtn.style.display="inline-block";
+    status.textContent="Customer View";
+    status.style.color="var(--muted)";
+    document.body.classList.remove("mode");
+    editMode=false;
+  }
+}
+function requireAdmin(action){
+  if(!adminAuthenticated){ openLogin(); show("Admin login required"); return false; }
+  return true;
+}
+function openLogin(){
+  document.getElementById("loginError").textContent="";
+  document.getElementById("adminEmail").value="";
+  document.getElementById("adminPassword").value="";
+  document.getElementById("loginModal").classList.add("show");
+  setTimeout(()=>document.getElementById("adminEmail").focus(),100);
+}
+function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
+function adminLogin(){
+  const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+  const password=document.getElementById("adminPassword").value;
+  if(email===ADMIN_EMAIL.toLowerCase() && password===ADMIN_PASSWORD){
+    adminAuthenticated=true;
+    sessionStorage.setItem("trendymartAdmin","true");
+    closeLogin(); updateAdminUI(); show("Admin login successful");
+  }else{
+    document.getElementById("loginError").textContent="Incorrect admin email or password.";
+  }
+}
+function adminLogout(){
+  adminAuthenticated=false;
+  sessionStorage.removeItem("trendymartAdmin");
+  document.body.classList.remove("mode");
+  editMode=false;
+  updateAdminUI();
+  show("Logged out");
+}
+function render(){const grid=document.getElementById("products");grid.innerHTML="";products.forEach((p,i)=>{let c=document.createElement("article");c.className="card reveal";c.innerHTML=`<button class="edit" onclick="openEdit(${p.id})">✎</button><div class="pic"><img src="${safe(p.image)}" alt="${safe(p.name)}">${p.badge?`<span class="badge">${safe(p.badge)}</span>`:""}</div><h3>${safe(p.name)}</h3><div class="desc">${safe(p.desc)}</div><div class="rating">★★★★★ <small>${safe(p.rating)}</small></div><div class="price">${safe(p.price)}</div><div class="hoverText" style="color:var(--mint);font-size:12px;min-height:34px">${safe(p.hover)}</div><a class="btn buy" href="${safe(p.url)}" target="_blank" rel="nofollow sponsored noopener">View on Amazon →</a>`;grid.appendChild(c)});observe();updateSchema();}
+function safe(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function toggleMode(){if(!requireAdmin())return;editMode=!editMode;document.body.classList.toggle("mode",editMode);show(editMode?"Edit mode enabled":"Edit mode disabled")}
+function openAdd(){if(!requireAdmin())return;document.getElementById("modalTitle").textContent="Add Product";document.getElementById("pid").value="";["name","image","url","desc","price","badge","hover"].forEach(x=>document.getElementById(x).value="");document.getElementById("rating").value="4.8";document.getElementById("modal").classList.add("show")}
+function openEdit(id){if(!requireAdmin())return;let p=products.find(x=>x.id===id);if(!p)return;document.getElementById("modalTitle").textContent="Edit Product";document.getElementById("pid").value=p.id;["name","image","url","desc","price","rating","badge","hover"].forEach(x=>document.getElementById(x).value=p[x]||"");document.getElementById("category").value=p.category||"Air Fryer";document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+async function saveProduct(){
+  if(!requireAdmin())return;
+  let id=document.getElementById("pid").value;
+  let p={id:id?Number(id):Date.now(),name:name.value,image:image.value,url:url.value,desc:desc.value,category:category.value,price:price.value,rating:rating.value,badge:badge.value,hover:hover.value};
+  let ok;
+  if(id){
+    products=products.map(x=>x.id==id?p:x);
+    ok=await updateDatabase(p);
+  }else{
+    ok=await saveToDatabase(p);
+    if(ok) products.unshift(p);
+  }
+  if(!ok)return;
+  if(!supabaseReady)localStorage.setItem("trendymartProducts",JSON.stringify(products));
+  closeModal();render();show("Product published — visible to visitors");
+}
+async function resetProducts(){
+  if(!requireAdmin())return;
+  if(confirm("Reset products? This will remove database products.")){
+    await resetDatabase();
+    show("Products reset");
+  }
+}
+function show(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2200)}
+function observe(){document.querySelectorAll(".reveal").forEach(x=>{if(x.dataset.obs)return;x.dataset.obs=1;new IntersectionObserver(e=>e.forEach(a=>{if(a.isIntersecting)a.target.classList.add("in")}),{threshold:.08}).observe(x)})}
+function updateSchema(){document.getElementById("schema").textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"TrendyMart Kitchen Electronics","itemListElement":products.map((p,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p.name,"image":p.image,"description":p.desc,"aggregateRating":{"@type":"AggregateRating","ratingValue":p.rating,"reviewCount":"1"}}}))})}
+document.addEventListener("mousemove",e=>{document.querySelectorAll(".card:hover .pic img").forEach(img=>{let r=img.getBoundingClientRect();let x=(e.clientX-(r.left+r.width/2))/35,y=(e.clientY-(r.top+r.height/2))/35;img.style.transform=`scale(1.09) translate(${x}px,${y}px)`})});
+render();
+updateAdminUI();
+loadProducts();
+
+if(supabaseReady){
+  sb.channel("public-products")
+    .on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>loadProducts())
+    .subscribe();
+}
+</script>
+</body>
+</html>
